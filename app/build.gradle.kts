@@ -31,8 +31,6 @@ android {
         versionCode = buildNumber
         versionName = "1.$buildNumber"
         buildConfigField("String", "SIG", "\"\"")
-        // Supply TAPSELL_KEY as a GitHub Actions secret; do not commit the app key.
-        buildConfigField("String", "TAPSELL_KEY", "\"${System.getenv("TAPSELL_KEY") ?: ""}\"")
     }
     buildFeatures {
         compose = true
@@ -71,5 +69,6 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.9.2")
     implementation("androidx.core:core-ktx:1.13.1")
-    implementation("ir.tapsell.plus:tapsell-plus-sdk-android:2.3.3")
+    implementation("com.adivery:sdk:4.10.0")
+    implementation("com.google.android.gms:play-services-ads-identifier:18.1.0")
 }
