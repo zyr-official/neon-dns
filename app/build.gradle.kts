@@ -51,7 +51,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = if (hasKey) signingConfigs.getByName("rel") else signingConfigs.getByName("debug")
             buildConfigField("String", "SIG", "\"${certHash()}\"")
         }
