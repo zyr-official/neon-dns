@@ -192,9 +192,25 @@ fun starPath(cx: Float, cy: Float, r: Float): Path {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AdiveryAds.configure(application)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         // جدید: صفحه بروزرسانی اجباری روی کل اپ میاد
         setContent { CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) { Box(Modifier.fillMaxSize()) { App(); UpdateGate() } } }
+    }
+
+    override fun onPause() {
+        AdiveryAds.onPause()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        AdiveryAds.onResume()
+    }
+
+    override fun onDestroy() {
+        AdiveryAds.destroy()
+        super.onDestroy()
     }
 }
 
@@ -458,8 +474,10 @@ fun App() {
     var query by remember { mutableStateOf("") }
     var cat by remember { mutableStateOf("همه") }
     var showSheet by remember { mutableStateOf(false) }
-    var showStartupAd by remember { mutableStateOf(false) }
-    LaunchedEffect(TapsellAds.isInitialized) { if (TapsellAds.isInitialized) showStartupAd = true }
+    LaunchedEffect(Unit) {
+        val activity = ctx as? Activity
+        if (activity != null) AdiveryAds.show(activity, AdiveryAds.ENTRY_PLACEMENT) { }
+    }
     val on = VpnState.connected
 
     // پس‌زمینه (HD اگه آپلود شده باشه) و آیکون بازی‌ها پشت صحنه آماده می‌شن
@@ -500,10 +518,9 @@ fun App() {
     }
     fun showRewardedAndConnect(server: Srv) {
         val activity = ctx as? Activity ?: return
-        TapsellAds.showRewardedVideo(activity,
-            onRewarded = { start(server) },
-            onError = { Log.e("PingoDNS", "Rewarded ad unavailable: $it") }
-        )
+        AdiveryAds.show(activity, AdiveryAds.CONNECT_PLACEMENT) {
+            start(server)
+        }
     }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == Activity.RESULT_OK) showRewardedAndConnect(sel)
@@ -709,9 +726,6 @@ fun App() {
                 }
                 item { Spacer(Modifier.height(16.dp)) }
             }
-        }
-        if (showStartupAd) {
-            TapsellNativeAdDialog(onDismiss = { showStartupAd = false })
         }
     }
 }
