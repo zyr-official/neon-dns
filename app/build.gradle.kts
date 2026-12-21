@@ -30,9 +30,9 @@ android {
         targetSdk = 34
         versionCode = buildNumber
         versionName = "1.$buildNumber"
-        buildConfigField("String", "SIG", "\""\"")
+        buildConfigField("String", "SIG", "\"\"")
         // Supply TAPSELL_KEY as a GitHub Actions secret; do not commit the app key.
-        buildConfigField("String", "TAPSELL_KEY", "\"\${System.getenv("TAPSELL_KEY") ?: ""}\"")
+        buildConfigField("String", "TAPSELL_KEY", "\"${System.getenv("TAPSELL_KEY") ?: ""}\"")
     }
     buildFeatures {
         compose = true
@@ -55,7 +55,7 @@ android {
             isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = if (hasKey) signingConfigs.getByName("rel") else signingConfigs.getByName("debug")
-            buildConfigField("String", "SIG", "\"\${certHash()}\"")
+            buildConfigField("String", "SIG", "\"${certHash()}\"")
         }
     }
     compileOptions {
