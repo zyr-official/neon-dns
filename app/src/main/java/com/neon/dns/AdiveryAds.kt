@@ -80,22 +80,6 @@ object AdiveryAds {
                     if (layoutId == 0) throw IllegalStateException("Adivery native layout not found")
                     setNativeAdLayout(layoutId)
                 }
-                val close = TextView(activity).apply {
-                    text = "✕"
-                    setTextColor(Color.WHITE)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
-                    typeface = Typeface.DEFAULT_BOLD
-                    gravity = Gravity.CENTER
-                    setBackgroundColor(Color.TRANSPARENT)
-                    contentDescription = "بستن تبلیغ"
-                    layoutParams = FrameLayout.LayoutParams(dp(activity, 48), dp(activity, 48), Gravity.TOP or Gravity.END)
-                        .also { it.setMargins(dp(activity, 12), dp(activity, 20), dp(activity, 12), dp(activity, 12)) }
-                    setOnClickListener {
-                        // Close only. The ad's own CTA remains the only way to open the advertiser.
-                        dismiss(true)
-                    }
-                }
-
                 ad.setListener(object : AdiveryAdListener() {
                     override fun onAdLoaded() {
                         if (overlay !== root) return
@@ -119,7 +103,6 @@ object AdiveryAds {
 
                 root.visibility = View.INVISIBLE
                 root.addView(ad)
-                root.addView(close)
                 activity.addContentView(root, ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
                 ))
