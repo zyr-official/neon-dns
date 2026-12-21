@@ -11,6 +11,7 @@ import android.media.AudioTrack
 import android.net.VpnService
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.os.VibrationEffect
 import android.os.Vibrator
 import androidx.activity.ComponentActivity
@@ -457,6 +458,8 @@ fun App() {
     var query by remember { mutableStateOf("") }
     var cat by remember { mutableStateOf("همه") }
     var showSheet by remember { mutableStateOf(false) }
+    var showStartupAd by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { showStartupAd = true }
     val on = VpnState.connected
 
     // پس‌زمینه (HD اگه آپلود شده باشه) و آیکون بازی‌ها پشت صحنه آماده می‌شن
@@ -495,8 +498,15 @@ fun App() {
                 .putExtra("dns", s.ip).putExtra("dns2", s.ip2).putExtra("name", s.name.substringBefore(" ("))
         )
     }
+    fun showRewardedAndConnect(server: Srv) {
+        val activity = ctx as? Activity ?: return
+        TapsellAds.showRewardedVideo(activity,
+            onRewarded = { start(server) },
+            onError = { Log.e("PingoDNS", "Rewarded ad unavailable: $it") }
+        )
+    }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        if (it.resultCode == Activity.RESULT_OK) start(sel)
+        if (it.resultCode == Activity.RESULT_OK) showRewardedAndConnect(sel)
     }
     fun toggle() {
         if (VpnState.connected) {
@@ -504,7 +514,7 @@ fun App() {
         } else {
             if (RemoteConfig.needsUpdate()) return // جدید
             val i = VpnService.prepare(ctx)
-            if (i != null) launcher.launch(i) else start(sel)
+            if (i != null) launcher.launch(i) else showRewardedAndConnect(sel)
         }
     }
     BackHandler(enabled = showSheet) { showSheet = false }
@@ -699,6 +709,9 @@ fun App() {
                 }
                 item { Spacer(Modifier.height(16.dp)) }
             }
+        }
+        if (showStartupAd) {
+            TapsellNativeAdDialog(onDismiss = { showStartupAd = false })
         }
     }
 }
