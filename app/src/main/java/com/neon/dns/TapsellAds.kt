@@ -23,6 +23,11 @@ import ir.tapsell.plus.model.TapsellPlusAdModel
 import ir.tapsell.plus.model.TapsellPlusErrorModel
 
 object TapsellAds {
+    @androidx.compose.runtime.Stable
+    var isInitialized by androidx.compose.runtime.mutableStateOf(false)
+        private set
+
+    fun markInitialized() { isInitialized = true }
     private const val REWARDED_ZONE = "6b1d2a8f7f32831103c8a67b"
     private const val NATIVE_ZONE = "6b1d2a5812a52b386e5f0e23"
 
