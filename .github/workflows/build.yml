@@ -27,7 +27,6 @@ jobs:
         env:
           KS_PASS: ${{ secrets.KS_PASS }}
           KS_ALIAS: ${{ secrets.KS_ALIAS }}
-          TAPSELL_KEY: ${{ secrets.TAPSELL_KEY }}
         run: gradle assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
