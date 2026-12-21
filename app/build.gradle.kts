@@ -30,7 +30,9 @@ android {
         targetSdk = 34
         versionCode = buildNumber
         versionName = "1.$buildNumber"
-        buildConfigField("String", "SIG", "\"\"")
+        buildConfigField("String", "SIG", "\""\"")
+        // Supply TAPSELL_KEY as a GitHub Actions secret; do not commit the app key.
+        buildConfigField("String", "TAPSELL_KEY", "\"\${System.getenv("TAPSELL_KEY") ?: ""}\"")
     }
     buildFeatures {
         compose = true
@@ -51,9 +53,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = if (hasKey) signingConfigs.getByName("rel") else signingConfigs.getByName("debug")
-            buildConfigField("String", "SIG", "\"${certHash()}\"")
+            buildConfigField("String", "SIG", "\"\${certHash()}\"")
         }
     }
     compileOptions {
@@ -69,4 +71,5 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.9.2")
     implementation("androidx.core:core-ktx:1.13.1")
+    implementation("ir.tapsell.plus:tapsell-plus-sdk-android:2.3.3")
 }
