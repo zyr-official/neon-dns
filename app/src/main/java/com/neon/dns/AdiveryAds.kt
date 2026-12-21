@@ -10,8 +10,8 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.FrameLayout
-import android.widget.TextView
 import com.adivery.sdk.Adivery
 import com.adivery.sdk.AdiveryAdListener
 import com.adivery.sdk.AdiveryNativeAdView
@@ -84,6 +84,10 @@ object AdiveryAds {
                     override fun onAdLoaded() {
                         if (overlay !== root) return
                         cancelTimeout()
+                        ad.findViewById<Button>(R.id.adivery_call_to_action)?.apply {
+                            text = "×"
+                            contentDescription = "باز کردن تبلیغ و ادامه"
+                        }
                         root.visibility = View.VISIBLE
                     }
 
