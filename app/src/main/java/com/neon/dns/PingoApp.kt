@@ -29,6 +29,7 @@ class PingoApp : Application() {
             TapsellPlus.initialize(this, BuildConfig.TAPSELL_KEY, object : TapsellPlusInitListener {
                 override fun onInitializeSuccess(adNetworks: AdNetworks) {
                     TapsellPlus.setGDPRConsent(this@PingoApp, true)
+                    TapsellAds.markInitialized()
                     Log.d("PingoDNS", "Tapsell initialized: ${adNetworks.name}")
                 }
                 override fun onInitializeFailed(adNetworks: AdNetworks, adNetworkError: AdNetworkError) {
