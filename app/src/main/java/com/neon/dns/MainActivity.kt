@@ -459,7 +459,7 @@ fun App() {
     var cat by remember { mutableStateOf("همه") }
     var showSheet by remember { mutableStateOf(false) }
     var showStartupAd by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { showStartupAd = true }
+    LaunchedEffect(TapsellAds.isInitialized) { if (TapsellAds.isInitialized) showStartupAd = true }
     val on = VpnState.connected
 
     // پس‌زمینه (HD اگه آپلود شده باشه) و آیکون بازی‌ها پشت صحنه آماده می‌شن
