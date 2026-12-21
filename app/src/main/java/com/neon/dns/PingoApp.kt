@@ -12,10 +12,6 @@ import android.os.Handler
 import android.os.Looper
 import java.security.MessageDigest
 import android.util.Log
-import ir.tapsell.plus.TapsellPlus
-import ir.tapsell.plus.TapsellPlusInitListener
-import ir.tapsell.plus.model.AdNetworkError
-import ir.tapsell.plus.model.AdNetworks
 
 class PingoApp : Application() {
     override fun onCreate() {
@@ -25,18 +21,7 @@ class PingoApp : Application() {
             System.exit(0)
         }
 
-        if (BuildConfig.TAPSELL_KEY.isNotBlank()) {
-            TapsellPlus.initialize(this, BuildConfig.TAPSELL_KEY, object : TapsellPlusInitListener {
-                override fun onInitializeSuccess(adNetworks: AdNetworks) {
-                    TapsellPlus.setGDPRConsent(this@PingoApp, true)
-                    TapsellAds.markInitialized()
-                    Log.d("PingoDNS", "Tapsell initialized: ${adNetworks.name}")
-                }
-                override fun onInitializeFailed(adNetworks: AdNetworks, adNetworkError: AdNetworkError) {
-                    Log.e("PingoDNS", "Tapsell init failed: ${adNetworks.name} ${adNetworkError.errorMessage}")
-                }
-            })
-        }
+        AdiveryAds.configure(this)
 
         // تنظیمات سرورها: اول آخرین نسخه ذخیره‌شده، بعد بروزرسانی از اینترنت
         RemoteConfig.load(this)
